@@ -41,9 +41,8 @@ public class Screen {
         this.player = player;
         this.enemy = enemy;
         this.log = new ArrayList<String>();
-        // TODO (Sprites): you have to give THIS SCREEN to each sprite so it can make render animations. 
-        // find both sprites by looking at the player.
-        // for example: sprite.setScreen(this);
+        player.getCharacter().getSprite().setScreen(this);
+        enemy.getCharacter().getSprite().setScreen(this);
 
         // From now on, everything printed still goes to the terminal, and a copy of
         // each line is saved to the log.
@@ -64,8 +63,7 @@ public class Screen {
 
         Sprite enemySprite = enemy.getCharacter().getSprite();
         Sprite playerSprite = player.getCharacter().getSprite();
-        // TODO (Sprites): fix this to use the actual sprite's width and height instead
-        // of hardcoding it.
+        // TODO (Sprites): fix this to use the actual sprite's width and height instead of hardcoding it.
         int SPRITE_WIDTH = 14;
         int SPRITE_HEIGHT = 6;
         // set the enemy sprite's location at the top right in this file, the player
